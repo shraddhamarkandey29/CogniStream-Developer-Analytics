@@ -40,3 +40,42 @@ GROUP BY
         WHEN dt.is_weekend = 1 THEN 'Weekend'
         ELSE 'Weekday'
     END;
+
+
+-- 3. Top 5 High Burnout-Risk Developers (Using CTE + Window RANK)
+WITH dev_risk_summary AS (
+    SELECT
+        d.developer_id,
+        d.role,
+        d.experience_level,
+        COUNT(*) AS total_days,
+        SUM(CASE WHEN f.burnout_risk_level = 'High' THEN 1 ELSE 0 END) AS high_risk_days,
+        ROUND(AVG(f.cognitive_load_rating), 2) AS avg_cognitive_load,
+        ROUND(AVG(f.sleep_hours), 2) AS avg_sleep_hours,
+        ROUND(
+            SUM(CASE WHEN f.burnout_risk_level = 'High' THEN 1 ELSE 0 END) * 100.0 / COUNT(*),
+            2
+        ) AS high_risk_pct
+    FROM fact_dev_activity f
+    JOIN dim_developer d ON f.developer_id = d.developer_id
+    GROUP BY d.developer_id, d.role, d.experience_level
+),
+ranked_risk AS (
+    SELECT
+        *,
+        RANK() OVER (ORDER BY high_risk_pct DESC, avg_cognitive_load DESC) AS risk_rank
+    FROM dev_risk_summary
+)
+SELECT
+    risk_rank,
+    developer_id,
+    role,
+    experience_level,
+    total_days,
+    high_risk_days,
+    high_risk_pct,
+    avg_cognitive_load,
+    avg_sleep_hours
+FROM ranked_risk
+WHERE risk_rank <= 5
+ORDER BY risk_rank;
