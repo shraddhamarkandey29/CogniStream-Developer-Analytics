@@ -79,3 +79,66 @@ SELECT
 FROM ranked_risk
 WHERE risk_rank <= 5
 ORDER BY risk_rank;
+
+-- 4. 7-Day Moving Average of Focus Score & Distraction Index
+-- Tracks rolling weekly productivity trends per developer
+WITH daily_metrics AS (
+    SELECT
+        f.developer_id,
+        d.role,
+        dt.full_date,
+        f.focus_score,
+        f.distraction_index
+    FROM fact_dev_activity f
+    JOIN dim_developer d ON f.developer_id = d.developer_id
+    JOIN dim_date dt ON f.date_id = dt.date_id
+)
+SELECT
+    developer_id,
+    role,
+    full_date,
+    focus_score,
+    ROUND(
+        AVG(focus_score) OVER (
+            PARTITION BY developer_id
+            ORDER BY full_date
+            ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+        ),
+        2
+    ) AS focus_score_7d_ma,
+    distraction_index,
+    ROUND(
+        AVG(distraction_index) OVER (
+            PARTITION BY developer_id
+            ORDER BY full_date
+            ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+        ),
+        2
+    ) AS distraction_index_7d_ma
+FROM daily_metrics
+ORDER BY developer_id, full_date;
+
+
+-- 5. Context Switching Impact Buckets
+-- Measures how frequent context switching affects focus, deep work, and cognitive load
+SELECT
+    CASE
+        WHEN context_switches <= 3 THEN 'Low (0-3)'
+        WHEN context_switches BETWEEN 4 AND 7 THEN 'Medium (4-7)'
+        WHEN context_switches BETWEEN 8 AND 12 THEN 'High (8-12)'
+        ELSE 'Critical (>12)'
+    END AS switch_bucket,
+    COUNT(*) AS total_logs,
+    ROUND(AVG(focus_score), 2) AS avg_focus_score,
+    ROUND(AVG(deep_work_ratio), 3) AS avg_deep_work_ratio,
+    ROUND(AVG(cognitive_load_rating), 2) AS avg_cognitive_load,
+    ROUND(AVG(distraction_index), 2) AS avg_distraction_index
+FROM fact_dev_activity
+GROUP BY
+    CASE
+        WHEN context_switches <= 3 THEN 'Low (0-3)'
+        WHEN context_switches BETWEEN 4 AND 7 THEN 'Medium (4-7)'
+        WHEN context_switches BETWEEN 8 AND 12 THEN 'High (8-12)'
+        ELSE 'Critical (>12)'
+    END
+ORDER BY avg_focus_score DESC;
