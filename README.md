@@ -147,11 +147,14 @@ The layout will be introduced as the implementation lands. Setup instructions wi
 - [x] **Day 4:** SQL ETL transformation & loading script (`sql/03_load_star_schema.sql`)
 - [x] **Day 5:** Star Schema ER diagram & data dictionary (`docs/database_schema.md`)
 - [x] **Day 6:** Team PR review & merge (`Shraddha-Markandey` #3 and `Shubham-Kashiv` #2 merged into `main`)
-- [x] **Dashboard wireframe:** Three-page plan in `dashboard/wireframe_plan.md` (draft PR #4)
+- [x] **Dashboard wireframe:** Three-page plan in `dashboard/wireframe_plan.md` & `dashboard/power_bi_setup.md` (PR #4 merged into `main`)
 
 ## Project Structure
 ```text
 CogniStream-Developer-Analytics/
+├── dashboard/
+│   ├── power_bi_setup.md         # Power BI Desktop setup & validation checklist
+│   └── wireframe_plan.md         # Three-page dashboard wireframe & filter design
 ├── data/
 │   ├── raw_dev_logs.csv          # Raw developer telemetry logs (1,815 rows)
 │   └── cleaned_dev_logs.csv      # Cleaned & feature-engineered dataset (1,800 rows)
