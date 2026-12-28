@@ -24,6 +24,9 @@
 - `data/cleaned_dev_logs.csv` contains **1,800 rows** covering **1,329 unique `(developer_id, date)` pairs**.
 - All SQL views and downstream Power BI visuals should explicitly reflect record counts and the chosen aggregation grain.
 
+## Mid-Review & Repo Sync Notes
+- Verified Week 2 SQL views and KPI definitions are merged into `main`.
+- Ready to review team zip and finalize Week 3 task division before starting Power BI development.
 ---
 
 ## Next Steps (Week 3)
