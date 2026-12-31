@@ -48,3 +48,8 @@ CALCULATE(
 
 High Risk % =
 DIVIDE([High Risk Logs], [Total Logs], 0)
+
+
+## 4. Verification Log (Week 3 - Day 2)
+- Loaded `cleaned_dev_logs.csv` (1,800 rows) into Power BI Desktop (`dashboard/cognistream.pbix`).
+- Created and verified all 6 core DAX measures in the Data pane with calculator icons (`Total Logs`, `Avg Focus Score`, `Avg Cognitive Load`, `Avg Deep Work Ratio`, `High Risk Logs`, `High Risk %`).
