@@ -10,5 +10,8 @@
   - **Avg Deep Work Ratio:** 71.08%
   - **High Risk %:** 8.17%
 
-## Next Step (Week 3 - Day 4)
-- Add remaining 2 DAX measures (`Avg Context Switches`, `Avg Distraction Index`), Role comparison visuals, and global slicers on Page 1.
+
+## Week 3 - Day 4 Updates
+- Added remaining 2 core DAX measures: `Avg Context Switches` and `Avg Distraction Index`.
+- Built Role comparison charts on **Team Overview** page (`Avg Focus Score by Role` and `High Risk % by Role`).
+- Added interactive global slicers (`role`, `experience_level`) to filter Page 1 dynamically.
